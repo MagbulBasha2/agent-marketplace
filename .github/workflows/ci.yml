@@ -1,0 +1,61 @@
+name: CI Pipeline
+
+on:
+  push:
+    branches: [ main, master, develop ]
+  pull_request:
+    branches: [ main, master, develop ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    
+    strategy:
+      matrix:
+        python-version: [3.8, 3.9, '3.10', 3.11]
+
+    steps:
+    - name: Checkout repository
+      uses: actions/checkout@v3
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v4
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install -r requirements.txt
+
+    - name: Verify project structure
+      run: |
+        echo "Checking project structure..."
+        ls -la
+        echo "Checking templates folder..."
+        ls -la templates/
+        echo "Checking static folder..."
+        ls -la static/
+
+    - name: Test database initialization
+      run: |
+        echo "Testing database initialization..."
+        python database.py
+
+    - name: Run basic import tests
+      run: |
+        echo "Testing Python imports..."
+        python -c "import flask; print('Flask version:', flask.__version__)"
+        python -c "from database import init_db; print('Database module loaded successfully')"
+        python -c "from app import app; print('App module loaded successfully')"
+
+    - name: Check code syntax
+      run: |
+        echo "Checking Python syntax..."
+        python -m py_compile app.py
+        python -m py_compile database.py
+
+    - name: Display success message
+      run: |
+        echo "✅ All checks passed!"
+        echo "🎉 Agent Marketplace is ready to deploy!"
