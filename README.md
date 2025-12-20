@@ -394,13 +394,6 @@ This project includes a **GitHub Actions CI pipeline** that automatically:
 
 **Workflow file:** `.github/workflows/ci.yml`
 
-### View CI Status
-
-Add this badge to your README:
-```markdown
-![CI Pipeline](https://github.com/YourUsername/agent-marketplace/workflows/CI%20Pipeline/badge.svg)
-```
-
 ---
 
 ## 🐛 Troubleshooting
@@ -439,16 +432,19 @@ python app.py
 ## 📸 Screenshots
 
 ### Home Page
-Beautiful landing page with agent type showcase
+![Home Page](screenshots/home.png)
 
-### Agent Registration
-Simple form to register new agents with validation
+### Register Agent
+![Register Agent](screenshots/register.png)
 
-### Available Agents
-Grid view of all registered agents with run/delete actions
+### Agent List
+![Agent List](screenshots/Available-agents.png)
+
+### Agent Types
+![Agent Types](screenshots/Agent-types.png)
 
 ### Run Agent
-Execute agents with custom input and view formatted results
+![Run Agent](screenshots/run-agent.png)
 
 ---
 
