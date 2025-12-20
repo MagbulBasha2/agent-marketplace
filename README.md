@@ -505,9 +505,11 @@ This project is open source and available for educational purposes.
 
 **Magbul Basha**
 
-- 🎓 Mini Project – Agent Marketplace
-- 🔗 GitHub: [@MagbulBasha2](https://github.com/MagbulBasha2)
-- 📁 Repository: [agent-marketplace](https://github.com/MagbulBasha2/agent-marketplace)
+- 🎓 **Mini Project**: Agent Marketplace  
+- 🔗 **GitHub Profile**: [@MagbulBasha2](https://github.com/MagbulBasha2)  
+- 📁 **Source Code**: [agent-marketplace](https://github.com/MagbulBasha2/agent-marketplace)  
+- 🌐 **Live Demo**: https://web-production-76aa.up.railway.app/agents
+
 
 ---
 
